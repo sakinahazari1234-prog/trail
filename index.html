@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine Surprise 💌</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .slide {
+      display: none;
+      max-width: 600px;
+      padding: 20px;
+      animation: fade 0.6s ease-in-out;
+      border-radius: 20px;
+      background: rgba(0,0,0,0.2);
+    }
+
+    .active {
+      display: block;
+    }
+
+    h1, h2, p {
+      margin: 10px 0;
+      animation: fadeText 1s ease-in-out;
+    }
+
+    button {
+      margin: 10px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #fff;
+      color: #ff4b6e;
+      font-weight: bold;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeText {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: #fff;
+      opacity: 0.7;
+      animation: fall 3s linear infinite;
+      border-radius: 50%;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10px) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(360deg); }
+    }
+
+    .hearts {
+      position: absolute;
+      font-size: 24px;
+      animation: pop 1s ease-out forwards;
+    }
+
+    @keyframes pop {
+      0% { opacity: 0; transform: scale(0.5) translateY(0); }
+      50% { opacity: 1; transform: scale(1.2) translateY(-30px); }
+      100% { opacity: 0; transform: scale(1) translateY(-60px); }
+    }
+
+    .pickup {
+      font-size: 18px;
+      color: #fff200;
+      animation: fadeText 2s ease-in-out;
+    }
+
+    img.gif {
+      width: 200px;
+      margin: 10px;
+      border-radius: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="valentineAudio" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" loop></audio>
+  <div id="confetti"></div>
+
+  <!-- Slide 1 -->
+  <div class="slide active" id="slide1">
+    <h1>This is a really serious question which I wanted to ask 😏</h1>
+    <p>And I thought you would ask me it, but since you did not, I will 🙄💖</p>
+    <button onclick="nextSlide(2)">Next ➡️</button>
+  </div>
+
+  <!-- Slide 2: Flirty and Cheesy -->
+  <div class="slide" id="slide2">
+    <h2>Fun & Flirty 😍</h2>
+    <p class="pickup">Are you a magician? Because whenever I look at you, everyone else disappears ✨</p>
+    <p class="pickup">Do you have a map? I keep getting lost in your eyes 😘</p>
+    <img class="gif" src="https://media.giphy.com/media/3o6Zt481isNVuQI1l6/giphy.gif" alt="funny gif">
+    <button onclick="nextSlide(3)">Next ➡️</button>
+  </div>
+
+  <!-- Slide 3: Long Distance & Emotional -->
+  <div class="slide" id="slide3">
+    <p>Long distance is really hard 😢</p>
+    <p>I want to spend every second with you 💕</p>
+    <p>I really miss you so much 😭</p>
+    <button onclick="nextSlide(4)">Next ➡️</button>
+  </div>
+
+  <!-- Slide 4: Will You Be My Valentine -->
+  <div class="slide" id="slide4">
+    <h1>Will you be my Valentine? 💖</h1>
+    <button id="yesBtn" onclick="yesPath()">YES 😍</button>
+    <button id="noBtn">NO 🙄</button>
+  </div>
+
+  <!-- YES PATH: Nikkah and Wedding Plans, Confetti, Hearts -->
+  <div class="slide" id="slide5">
+    <h1>YAYYYY YOU SAID YESSSS 😭💘</h1>
+    <p>I was pretending to be calm but I was actually screaming inside 🥹</p>
+    <p>Our Nikkah is in 7 months and our wedding in 5 years 💍</p>
+    <p>You are my favorite person, my safe place, and the best thing that ever happened to me 💕</p>
+    <img class="gif" src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="celebration gif">
+    <p class="pickup">Are you Wi-Fi? Because I'm feeling a connection 😉</p>
+    <p>Can't wait for forever with you 💖</p>
+    <button onclick="nextSlide(6)">Next ➡️</button>
+  </div>
+
+  <div class="slide" id="slide6">
+    <h1>Happy Valentine’s Day 💌</h1>
+    <p>I love you more than words can ever explain 💕</p>
+    <p>Can't wait for forever with you 💖</p>
+  </div>
+
+  <!-- NO PATH -->
+  <div class="slide" id="slide7">
+    <h1>Wait… WHAT?? 😭</h1>
+    <p>You pressed NO??</p>
+    <button onclick="nextSlide(8)">Try again</button>
+  </div>
+
+  <div class="slide" id="slide8">
+    <p>Are you sure your finger didn’t slip…? 🤨</p>
+    <button onclick="yesPath()">Oops yes it slipped</button>
+    <button onclick="nextSlide(5)">No I meant it</button>
+  </div>
+
+  <script>
+    const audio = document.getElementById('valentineAudio');
+    audio.play();
+
+    function nextSlide(number) {
+      document.querySelectorAll('.slide').forEach(slide => slide.classList.remove('active'));
+      document.getElementById('slide' + number).classList.add('active');
+      if (number >= 5) {
+        startConfetti();
+        popHearts();
+      }
+    }
+
+    function yesPath() {
+      nextSlide(5);
+      startConfetti();
+      popHearts();
+    }
+
+    function startConfetti() {
+      const confettiContainer = document.getElementById('confetti');
+      confettiContainer.innerHTML = '';
+      for(let i=0; i<100; i++){
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 75%)`;
+        confetti.style.animationDuration = (2 + Math.random()*3) + 's';
+        confettiContainer.appendChild(confetti);
+      }
+    }
+
+    function popHearts() {
+      for(let i=0; i<20; i++){
+        const heart = document.createElement('div');
+        heart.classList.add('hearts');
+        heart.innerText = '💖';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.top = Math.random() * window.innerHeight + 'px';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 2000);
+      }
+    }
+
+    const noBtn = document.getElementById('noBtn');
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+    noBtn.addEventListener('click', () => {
+      alert('Haha, you cannot say NO! 💕');
+      yesPath();
+    });
+  </script>
+
+</body>
+</html>
